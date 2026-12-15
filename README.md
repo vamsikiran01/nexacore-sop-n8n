@@ -30,6 +30,9 @@ The workflow is divided into two modular pipelines:
 ```text
 ├── workflows/
 │   └── nexacore-sop-rag-workflow.json   # Exported n8n RAG workflow
+├── screenshots/
+│   ├── workflow-architecture.png        # End-to-end n8n node canvas
+│   └── chat-demo.png                    # Live SOP Q&A interaction
 ├── Dockerfile                           # Self-hosted n8n container setup
 ├── render.yaml                          # Render deployment blueprint
 └── README.md
@@ -40,6 +43,12 @@ The workflow is divided into two modular pipelines:
 https://github.com/user-attachments/assets/6a872564-60b7-4daa-a808-5571a3d28f17
 
 > **Demo Walkthrough:** 40-second end-to-end execution showing the n8n RAG pipeline retrieving SOP policies from Supabase (`pgvector`) and generating grounded answers with Google Gemini.
+
+### Workflow Canvas & Output Preview
+
+![Workflow Architecture](screenshots/workflow-architecture.png)
+
+![Chat Demo](screenshots/chat-demo.png)
 
 > **Sample Query:** *"Tell me about the work from home policy."*  
 > **Agent Behavior:** Queries the Supabase vector store for matching WFH policy sections, injects the retrieved context into the Gemini prompt, and returns a concise, policy-grounded response while retaining session history for follow-up questions.
