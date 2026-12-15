@@ -9,19 +9,19 @@ The workflow is divided into two modular pipelines:
 1. **Document Ingestion Pipeline:**
    * Fetches company SOP documents from **Google Drive**.
    * Splits policy text into semantic chunks using the n8n Data Loader.
-   * Generates dense vector embeddings using **Google Gemini Embeddings (`models/text-embedding-004`)**.
+   * Generates dense vector embeddings using **Google Gemini Embeddings**.
    * Stores vectors and document metadata inside a **Supabase PostgreSQL (`pgvector`)** table.
 
 2. **Conversational Retrieval Pipeline:**
    * Captures user queries through the n8n **Chat Trigger** interface.
    * Retrieves the top-matching SOP chunks from **Supabase Vector Store** using similarity search (`topK: 2`).
    * Maintains multi-turn conversation context via **Window Buffer Memory**.
-   * Synthesizes grounded, policy-accurate answers using the **Google Gemini Chat Model** with tuned temperature (`0.2`), retrieval limits, and output token constraints.
+   * Synthesizes grounded, policy-accurate answers using the **Google Gemini Chat Model** (`gemini-3.8-flash`) with tuned temperature (`0.2`), retrieval limits, and output token constraints.
 
 ## Tech Stack
 
 * **Workflow Orchestration:** n8n
-* **LLM & Embeddings:** Google Gemini API, Google Gemini Embeddings (`text-embedding-004`)
+* **LLM & Embeddings:** Google Gemini API (`gemini-3.8-flash`), Google Gemini Embeddings
 * **Vector Database:** Supabase (`pgvector`)
 * **Document Source:** Google Drive
 
